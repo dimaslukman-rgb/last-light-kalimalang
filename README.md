@@ -9,6 +9,10 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![WebGL](https://img.shields.io/badge/WebGL-2.0-990000?logo=webgl&logoColor=white)](https://get.webgl.org/)
 
+### [▶ &nbsp; MAIN SEKARANG](https://dimaslukman-rgb.github.io/last-light-kalimalang/)
+
+🎮 **Live demo:** https://dimaslukman-rgb.github.io/last-light-kalimalang/ — buka di browser (desktop/HP), langsung main.
+
 ![Last Light: Kalimalang](screenshots/01-title.jpg)
 
 </div>
