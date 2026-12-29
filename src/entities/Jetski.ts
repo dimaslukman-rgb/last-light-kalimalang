@@ -44,9 +44,9 @@ export class Jetski {
   setCameraMode(mode: "first" | "third") {
     this.camMode = mode;
     if (mode === "third") {
-      // chase cam: behind + above, looking down-forward at the jetski
-      this.camRig.position.set(0, 3.1, 7.6);
-      this.aimCam(new THREE.Vector3(0, 1.2 - 3.1, -2.0 - 7.6));
+      // chase cam: close behind + above, looking down-forward at the jetski
+      this.camRig.position.set(0, 2.5, 5.5);
+      this.aimCam(new THREE.Vector3(0, 1.1 - 2.5, -1.0 - 5.5));
     } else {
       // rider eye, just behind the handlebars
       this.camRig.position.set(0, 1.5, 0.55);
