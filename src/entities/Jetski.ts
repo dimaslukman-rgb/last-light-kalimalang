@@ -12,6 +12,8 @@ export class Jetski {
   maxSpeed = 24;
   boost = 0;                    // 0..1
   boostFuel = 100;
+  camMode: "first" | "third" = "third";
+  private cam?: THREE.PerspectiveCamera;
   private roll = 0;
   private spray!: SpraySystem;
   private wake!: THREE.Mesh;
@@ -26,9 +28,35 @@ export class Jetski {
 
   attachCamera(cam: THREE.PerspectiveCamera) {
     this.camRig.add(cam);
+    this.cam = cam;
     cam.position.set(0, 0, 0);
-    cam.rotation.set(0, 0, 0);
-    cam.lookAt(new THREE.Vector3(0, 1.1, -8).add(this.camRig.position));
+    this.setCameraMode(this.camMode);
+  }
+
+  /** aim the camera along a direction (group-local space); camRig has no rotation */
+  private aimCam(dir: THREE.Vector3) {
+    if (!this.cam) return;
+    const m = new THREE.Matrix4();
+    m.lookAt(new THREE.Vector3(0, 0, 0), dir, new THREE.Vector3(0, 1, 0));
+    this.cam.quaternion.setFromRotationMatrix(m);
+  }
+
+  setCameraMode(mode: "first" | "third") {
+    this.camMode = mode;
+    if (mode === "third") {
+      // chase cam: behind + above, looking down-forward at the jetski
+      this.camRig.position.set(0, 3.1, 7.6);
+      this.aimCam(new THREE.Vector3(0, 1.2 - 3.1, -2.0 - 7.6));
+    } else {
+      // rider eye, just behind the handlebars
+      this.camRig.position.set(0, 1.5, 0.55);
+      this.aimCam(new THREE.Vector3(0, 1.1, -8));
+    }
+  }
+
+  toggleCamera(): "first" | "third" {
+    this.setCameraMode(this.camMode === "third" ? "first" : "third");
+    return this.camMode;
   }
 
   private buildModel(color: number) {

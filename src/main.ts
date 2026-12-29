@@ -138,6 +138,22 @@ const audio = new AudioBus();
 audio.preload();
 addEventListener("keydown", (e) => { if (e.key === "m" || e.key === "M") audio.toggleMute(); });
 
+// ---------- camera toggle (first / third person) ----------
+const camBtn = document.createElement("button");
+camBtn.id = "camBtn";
+camBtn.style.cssText =
+  "position:fixed;top:96px;left:16px;z-index:40;display:none;padding:9px 15px;border:none;" +
+  "border-radius:999px;cursor:pointer;font:700 13px system-ui,-apple-system,sans-serif;color:#fff;" +
+  "background:rgba(18,26,38,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);" +
+  "box-shadow:0 4px 16px rgba(0,0,0,.32);letter-spacing:.02em;";
+document.body.appendChild(camBtn);
+function setCamLabel(mode: "first" | "third") {
+  camBtn.textContent = mode === "third" ? "👁 Kamera: 3rd" : "👁 Kamera: 1st";
+}
+setCamLabel(jetski.camMode);
+camBtn.addEventListener("click", () => setCamLabel(jetski.toggleCamera()));
+addEventListener("keydown", (e) => { if (e.key === "c" || e.key === "C") setCamLabel(jetski.toggleCamera()); });
+
 // ---------- input / HUD ----------
 const input = new Input(renderer.domElement);
 const hud = document.getElementById("hud")!;
@@ -151,8 +167,8 @@ const startScreen = document.getElementById("startScreen")!;
 const endScreen = document.getElementById("endScreen")!;
 const loading = document.getElementById("loading")!;
 document.getElementById("hint")!.innerHTML = input.isTouch
-  ? "Sentuh <b>kiri/kanan</b> buat belok · tombol <b>BOOST</b> buat ngebut · 🔊 on"
-  : "<b>←/→</b> belok · <b>↑</b> gas · <b>Spasi</b> boost · <b>M</b> mute";
+  ? "Sentuh <b>kiri/kanan</b> buat belok · <b>BOOST</b> ngebut · 👁 ganti kamera · 🔊 on"
+  : "<b>←/→</b> belok · <b>↑</b> gas · <b>Spasi</b> boost · <b>C</b> kamera · <b>M</b> mute";
 
 ["touchstart", "mousedown"].forEach((e) => boostBtn.addEventListener(e, (ev) => { ev.preventDefault(); input.boostHeld = true; }));
 ["touchend", "touchcancel", "mouseup", "mouseleave"].forEach((e) => boostBtn.addEventListener(e, (ev) => { ev.preventDefault(); input.boostHeld = false; }));
@@ -214,6 +230,7 @@ function startGame() {
   startScreen.classList.add("hidden");
   endScreen.classList.add("hidden");
   hud.classList.remove("hidden");
+  camBtn.style.display = "block";
   if (input.isTouch) boostBtn.classList.add("show");
 }
 document.getElementById("playBtn")!.addEventListener("click", startGame);
@@ -230,6 +247,7 @@ function endRace() {
   document.getElementById("endSub")!.textContent = `Jarak ${dist} m · Posisi ${pos} dari ${rivals.length + 1}`;
   endScreen.classList.remove("hidden");
   hud.classList.add("hidden");
+  camBtn.style.display = "none";
   boostBtn.classList.remove("show");
 }
 
